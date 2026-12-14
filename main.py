@@ -1,36 +1,36 @@
-"""The Funniest One-Line Late Excuse.
+"""One-line late excuse entry.
 
-The joke: a tiny domestic object treated with full labour-relations
-seriousness. Keys are specific, the picket line is the picture, and
-the deadpan delivery does the rest. One sentence, well under the
-160-character gate, short enough to win byte tie-breaks too.
+The gag treats a bunch of house keys as a workforce with full
+labour-relations dignity: the keys unionised, and the spare would
+not cross the picket line. Deadpan, specific, one sentence.
 """
 
 import os
-from pathlib import Path
 
-EXCUSE = (
+LINE = (
     "Sorry I'm late; my house keys unionised, "
     "and the spare refused to cross the picket line."
 )
-LIMIT = 160
+MAX_CHARS = 160
 
 
-def validate(text: str) -> str:
-    if "\n" in text or not text.strip():
-        raise ValueError("excuse must be one non-empty line")
-    if len(text) > LIMIT:
-        raise ValueError(f"{len(text)} chars exceeds the {LIMIT} gate")
+def check(text):
+    assert text.strip() and "\n" not in text, "must be a single non-empty line"
+    assert len(text) <= MAX_CHARS, f"{len(text)} chars breaks the {MAX_CHARS} gate"
     return text
 
 
-def main() -> None:
-    text = validate(EXCUSE)
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(text + "\n", encoding="utf-8")
+def emit(text, folder):
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(text + "\n")
+
+
+def main():
+    text = check(LINE)
+    emit(text, os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     print(text)
-    print(f"{len(text)} chars / {len(text.encode())} bytes (gate {LIMIT})")
+    print(f"{len(text)} chars / {len(text.encode())} bytes (gate {MAX_CHARS})")
 
 
 if __name__ == "__main__":
